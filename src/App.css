@@ -1,38 +1,179 @@
-.App {
+body {
+  margin: 0;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #ffe4f0, #ffd6eb);
+  color: #8a2a5b;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ===== Main Layout ===== */
+
+.app {
+  padding: 40px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+h1 {
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ===== Inventory ===== */
+
+.inventory {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.inventory-item {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  cursor: grab;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 18px rgba(255, 105, 180, 0.15);
+}
+
+.inventory-item:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 25px rgba(255, 105, 180, 0.25);
+}
+
+/* ===== Drop Zone ===== */
+
+.drop-zone {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.slot {
+  width: 120px;
+  height: 120px;
+  border: 2px dashed #f4a6c1;
+  border-radius: 16px;
+  background: #fff0f7;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  transition: 0.3s ease;
+}
+
+.slot:hover {
+  background: #ffe0ef;
+  transform: translateY(-3px);
+}
+
+.slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* ===== Trade Button ===== */
+
+.trade-btn {
+  padding: 14px 40px;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #d63384, #b51763);
+  border: none;
   color: white;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.3);
 }
 
-.App-link {
-  color: #61dafb;
+.trade-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(214, 51, 132, 0.4);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.trade-btn:active {
+  transform: scale(0.97);
+}
+
+/* ===== Reveal Screen ===== */
+
+.result-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #ffe4f0, #ffc6df);
+}
+
+.reveal-container {
+  width: 300px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(214, 51, 132, 0.25);
+}
+
+.reveal-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0.7);
+  animation: reveal 2s ease forwards;
+}
+
+@keyframes reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+    filter: blur(10px);
   }
-  to {
-    transform: rotate(360deg);
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+    filter: blur(4px);
   }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ===== Next Button ===== */
+
+.next-btn {
+  margin-top: 30px;
+  padding: 12px 35px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #c2185b, #880e4f);
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(136, 14, 79, 0.3);
+}
+
+.next-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(136, 14, 79, 0.4);
+}
+
+/* ===== Next Screen ===== */
+
+.next-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
