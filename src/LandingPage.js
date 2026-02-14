@@ -15,12 +15,12 @@ export default function LandingPage() {
     setIsYes(true);
   };
     return isYes ? (<>
-    <img src={catDeux}/>
+    <img src={catDeux} alt=""/>
      yayyyy
     </>)
     : 
     (<>
-      <img src={cat}/>
+      <img src={cat} alt=""/>
       <h1> Will you be my valentine? </h1>
       {isSwapped ? (
         <div className="button-container">
